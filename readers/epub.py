@@ -64,7 +64,7 @@ class EpubBookReader(BookReader):
         if isinstance(node, epub.Link):
             return Section(
                 title=node.title,
-                href=node.href
+                href=self._to_canonical_href(node.href)
             )
 
         elif isinstance(node, tuple) and len(node) > 0:
@@ -85,7 +85,7 @@ class EpubBookReader(BookReader):
 
             return Section(
                 title=title,
-                href=href,
+                href=self._to_canonical_href(href),
                 sub_sections=sub_sections
             )
 
@@ -107,3 +107,9 @@ class EpubBookReader(BookReader):
             return str(first_item.value)
             
         return str(first_item)
+
+    @staticmethod
+    def _to_canonical_href(href: str | None) -> str | None:
+        if not href:
+            return None
+        return re.sub(r'^(\.\./|\./)+', '', href)

@@ -1,5 +1,5 @@
 from typing import Protocol
 
 class ResourceProvider(Protocol):
-    def get_image_bytes(self, src: str) -> bytes | None:
+    def get_resource(self, src: str) -> bytes | None:
         pass

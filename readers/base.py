@@ -11,15 +11,42 @@ class BookMetadata:
 class Section:
     title: str
     href: str | None = None
-    sub_sections: list[Section] = field(default_factory=list['Section'])
+    sub_sections: list[Section] = field(default_factory=lambda: [])
 
     @property
     def has_children(self) -> bool:
         return len(self.sub_sections) > 0
 
+    @property
+    def first_href(self) -> str | None:
+        if self.href:
+            return self.href
+            
+        for sub_section in self.sub_sections:
+            found = sub_section.first_href
+            if found:
+                return found
+                
+        return None
+
+    def matches_href(self, target_href: str) -> bool:
+        if not self.href or not target_href:
+            return False
+        
+        return self.href.split('#')[0] == target_href.split('#')[0]
+
 @dataclass
 class TableOfContents:
-    sections: list[Section] = field(default_factory=list['Section'])
+    sections: list[Section] = field(default_factory=lambda: [])
+
+    @property
+    def first_href(self) -> str | None:
+        for section in self.sections:
+            found = section.first_href
+            if found:
+                return found
+        return None
+
 
 class BookReader(ABC):
 

@@ -20,7 +20,7 @@ class BookTextBrowser(QTextBrowser):
         self.translate_action.triggered.connect(self._handle_translation_action)
         self.addAction(self.translate_action)
 
-    def set_resource_provider(self, provider: ResourceProvider | None):
+    def set_resource_provider(self, provider: ResourceProvider):
         self.resource_provider = provider
 
     def get_last_selection_pos(self) -> QPoint | None:
@@ -29,7 +29,7 @@ class BookTextBrowser(QTextBrowser):
     def loadResource(self, type: int, name: QUrl | str, /):
         if type == QTextDocument.ResourceType.ImageResource and self.resource_provider:
             src =  name.toString() if isinstance(name, QUrl) else name
-            img_bytes = self.resource_provider.get_image_bytes(src)
+            img_bytes = self.resource_provider.get_resource(src)
             if img_bytes:
                 return QByteArray(img_bytes)
 

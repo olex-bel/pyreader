@@ -39,9 +39,9 @@ class TocWidget(QTreeWidget):
     def _find_item(self, parent_item: QTreeWidgetItem, href: str) -> QTreeWidgetItem | None:
         for i in range(parent_item.childCount()):
             item = parent_item.child(i)
-            item_href = str(item.data(0, Qt.ItemDataRole.UserRole))
+            section: Section | None = item.data(0, Qt.ItemDataRole.UserRole)
 
-            if item_href and item_href.endswith(href):
+            if section and section.matches_href(href):
                 return item
 
             found_item = self._find_item(item, href)
@@ -55,14 +55,14 @@ class TocWidget(QTreeWidget):
             item = QTreeWidgetItem(parent_item, [section.title])
             
             if section.href:
-                item.setData(0, Qt.ItemDataRole.UserRole, section.href)
+                item.setData(0, Qt.ItemDataRole.UserRole, section)
 
             if section.sub_sections:
                 self._build_tree_nodes(item, section.sub_sections)
 
     def _on_chapter_selected(self):
         item = self.currentItem()
-        section_href = item.data(0, Qt.ItemDataRole.UserRole)
+        section: Section | None = item.data(0, Qt.ItemDataRole.UserRole)
 
-        if section_href:
-            self.section_selected.emit(str(section_href))
+        if section:
+            self.section_selected.emit(str(section.href))
