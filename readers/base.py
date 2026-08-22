@@ -4,7 +4,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class BookMetadata:
-    title: str
+    file_path: str
+    title: str | None
     author: str | None
 
 @dataclass
@@ -64,4 +65,8 @@ class BookReader(ABC):
 
     @abstractmethod
     def get_image_bytes(self, src: str) -> bytes | None:
+        pass
+
+    @abstractmethod
+    def get_canonical_href(self, href: str | None) -> str | None:
         pass

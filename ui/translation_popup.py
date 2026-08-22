@@ -17,7 +17,6 @@ class TranslationPopup(QWidget, Ui_Popup):
         self._position_window(position)
     
     def _position_window(self, position: QPoint | None = None):
-        print(position)
         window_size = self.sizeHint() if not self.isVisible() else self.size()
         screen = None
         parent_widget = self.parentWidget()

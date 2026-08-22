@@ -51,7 +51,14 @@
     <property name="title">
      <string>File</string>
     </property>
+    <widget class="QMenu" name="menuRecentBooks">
+     <property name="title">
+      <string>Recent books</string>
+     </property>
+    </widget>
     <addaction name="actionOpen"/>
+    <addaction name="separator"/>
+    <addaction name="menuRecentBooks"/>
     <addaction name="separator"/>
     <addaction name="actionExit"/>
    </widget>
@@ -66,6 +73,11 @@
   <action name="actionExit">
    <property name="text">
     <string>Exit</string>
+   </property>
+  </action>
+  <action name="actiontest">
+   <property name="text">
+    <string>test</string>
    </property>
   </action>
  </widget>
